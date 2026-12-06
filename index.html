@@ -460,7 +460,7 @@ function setupViewSwitch(){const box=C('engineDiagram');if(!box||box.parentEleme
  function queue(){requestAnimationFrame(()=>requestAnimationFrame(render))}
  window.renderJetlabModel=render;window.refreshJetlab3D=render;
  document.addEventListener('input',e=>{const id=e.target.id,counts=['compressorStages','turbineStages','compressorStagesNumber','turbineStagesNumber'];if(counts.includes(id)){syncStageControls(id);if(id.endsWith('Number')&&e.target.value==='')return;if(viewMode==='2d'){if(window.renderDetailedJetlab)window.renderDetailedJetlab()}else queue();return}if(['diam','bpr','turbine','mix','flightMach','altitude','fuelType','safReduction','assistShare','powertrain'].includes(id)){syncStageControls();queue()}});document.addEventListener('change',e=>{const id=e.target.id;if(id==='compressorStagesNumber'&&!e.target.value)e.target.value=C('compressorStages').value;if(id==='turbineStagesNumber'&&!e.target.value)e.target.value=C('turbineStages').value;if(['compressorStages','turbineStages','compressorStagesNumber','turbineStagesNumber'].includes(id)){syncStageControls(id);if(viewMode==='2d'){if(window.renderDetailedJetlab)window.renderDetailedJetlab()}else queue()}else if(['fuelType','powertrain'].includes(id))queue()});document.addEventListener('click',e=>{if(e.target.closest('[data-engine],#fan [data-v],#combustor [data-v],#reset'))setTimeout(queue,0)});
- setupViewSwitch();syncViewSwitch();syncStageControls();if(viewMode==='2d')setView('2d');else render();
+ setupViewSwitch();syncViewSwitch();syncStageControls();if(viewMode==='2d')setView('2d');else{render();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(viewMode==='3d')render()}))}
 })();</script></body></html>
 
 
