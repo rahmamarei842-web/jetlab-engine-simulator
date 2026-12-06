@@ -385,9 +385,8 @@ build();
  let queued=false;function schedule(){if(queued)return;queued=true;setTimeout(()=>{queued=false;render()},0)}
  document.addEventListener('input',e=>{if(['diam','bpr','turbine','mix','flightMach','altitude','fuelType','safReduction','assistShare','powertrain'].includes(e.target.id))schedule()});document.addEventListener('change',e=>{if(['fuelType','powertrain'].includes(e.target.id))schedule()});document.addEventListener('click',e=>{if(e.target.closest('[data-engine],#fan [data-v],#combustor [data-v],#reset'))schedule()});render();
 })();
-</script><script>
-(()=>{
- const C=id=>document.getElementById(id);
+</script><script>(()=>{
+ const C=id=>document.getElementById(id); const $=C;
  const partData={
   turbofan:[["fan","Fan / open rotor"],["compressor","Core compressor stages"],["combustor","Combustion cans"],["turbine","High- and low-pressure turbines"],["nozzle","Core exhaust nozzle"],["casing","Nacelle / cutaway casing"]],
   turbojet:[["inlet","Inlet guide vanes"],["compressor","Axial compressor stages"],["combustor","Annular combustor cans"],["turbine","Turbine stages"],["nozzle","Exhaust nozzle"],["casing","Engine case"]],
@@ -457,8 +456,7 @@ build();
  window.renderJetlabModel=render;window.refreshJetlab3D=render;
  document.addEventListener('input',e=>{if(['diam','bpr','turbine','mix','flightMach','altitude','fuelType','safReduction','assistShare','powertrain'].includes(e.target.id))queue()});document.addEventListener('change',e=>{if(['fuelType','powertrain'].includes(e.target.id))queue()});document.addEventListener('click',e=>{if(e.target.closest('[data-engine],#fan [data-v],#combustor [data-v],#reset'))setTimeout(queue,0)});
  render();
-})();
-</script></body></html>
+})();</script></body></html>
 
 
 
